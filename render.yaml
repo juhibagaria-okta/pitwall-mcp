@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: pitwall-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: OKTA_ORG_URL
+        value: https://o4aa.oktapreview.com
+      - key: OKTA_AUTH_SERVER_ID
+        value: aus179umqb7B06RoA1d8
+      - key: OKTA_AUDIENCE
+        value: api://pitwall-mcp
+      - key: AUTH_BYPASS_LOCAL
+        value: "false"
+      # MCP_PUBLIC_URL is only needed for a custom domain; RENDER_EXTERNAL_URL is used automatically.
