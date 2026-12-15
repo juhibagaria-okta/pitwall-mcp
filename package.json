@@ -1,0 +1,32 @@
+{
+  "name": "pitwall-mcp",
+  "version": "1.0.0",
+  "description": "Pitwall MCP - F1 race engineering MCP server protected by Okta XAA",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "dev:org-a": "tsx watch --env-file=.env.okta-org-a src/server.ts",
+    "dev:org-b": "tsx watch --env-file=.env.okta-org-b src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.12",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "hono": "^5.0.3",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

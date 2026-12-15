@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.env.okta-org-a
+.env.okta-org-b
+.vercel
